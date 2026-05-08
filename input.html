@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Check-in & Riwayat Tamu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/autonumeric@4.6.0/dist/autoNumeric.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-emerald-900 min-h-screen p-6">
+    <div class="max-w-5xl mx-auto space-y-8">
+      <!-- Form Input Section -->
+      <div
+        class="bg-white rounded-[3rem] shadow-2xl p-8 md:p-12 relative overflow-hidden"
+      >
+        <header class="mb-8 text-center">
+          <a
+            href="index.html"
+            class="text-emerald-600 font-bold text-sm mb-2 inline-block hover:underline"
+          >
+            <i class="fas fa-arrow-left mr-2"></i> Dashboard Utama
+          </a>
+          <h2 class="text-3xl font-black text-slate-800">Check-in Tamu Baru</h2>
+        </header>
+
+        <form id="inputForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="md:col-span-2">
+            <label
+              class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 ml-1"
+              >Nama Tamu</label
+            >
+            <input
+              type="text"
+              id="nama_tamu"
+              required
+              placeholder="Nama Lengkap"
+              class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 focus:border-emerald-500 focus:outline-none transition-all"
+            />
+          </div>
+          <div>
+            <label
+              class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 ml-1"
+              >Tanggal</label
+            >
+            <input
+              type="date"
+              id="tanggal_booking"
+              required
+              class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 focus:border-emerald-500 focus:outline-none transition-all"
+            />
+          </div>
+          <div>
+            <label
+              class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 ml-1"
+              >Jam Masuk</label
+            >
+            <input
+              type="time"
+              id="jam_masuk"
+              value="14:00"
+              class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 focus:border-emerald-500 focus:outline-none transition-all"
+            />
+          </div>
+          <div>
+            <label
+              class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 ml-1"
+              >Jam Keluar</label
+            >
+            <input
+              type="time"
+              id="jam_keluar"
+              value="12:00"
+              class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 focus:border-emerald-500 focus:outline-none transition-all"
+            />
+          </div>
+          <div>
+            <label
+              class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 ml-1"
+              >Tipe Pesanan</label
+            >
+            <select
+              id="jenis_order"
+              class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 focus:border-emerald-500 focus:outline-none transition-all"
+            >
+              <option>Bumi Kulon</option>
+              <option>Bumi Wetan</option>
+              <option>Bumi Kulon Dan Bumi Wetan</option>
+            </select>
+          </div>
+          <div>
+            <label
+              class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 ml-1"
+              >Biaya (Rp)</label
+            >
+            <input
+              type="text"
+              id="total_pembayaran"
+              required
+              placeholder="350.000"
+              class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 focus:border-emerald-500 focus:outline-none transition-all"
+            />
+          </div>
+          <div>
+            <label
+              class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 ml-1"
+              >Metode</label
+            >
+            <select
+              id="jenis_pembayaran"
+              class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 focus:border-emerald-500 focus:outline-none transition-all"
+            >
+              <option>Transfer Bank</option>
+              <option>Tunai / Cash</option>
+              <option>E-Wallet / QRIS</option>
+            </select>
+          </div>
+          <div>
+            <label
+              class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 ml-1"
+              >Status</label
+            >
+            <select
+              id="status_pembayaran"
+              class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-3 focus:border-emerald-500 focus:outline-none transition-all font-bold"
+            >
+              <option value="Lunas">LUNAS</option>
+              <option value="DP">DP</option>
+              <option value="Belum Bayar">BELUM BAYAR</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <button
+              type="submit"
+              id="btnSubmit"
+              class="w-full bg-emerald-600 text-white font-bold py-4 rounded-2xl hover:bg-emerald-700 shadow-xl shadow-emerald-200 transition-all"
+            >
+              <i class="fas fa-save mr-2"></i> Simpan Data Tamu
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="bg-white rounded-[2rem] shadow-xl overflow-hidden">
+        <div
+          class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50"
+        >
+          <h3 class="font-bold text-slate-800 tracking-tight">
+            Entri Terakhir (Real-time)
+          </h3>
+          <span
+            class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded"
+            >LIVE SYNC</span
+          >
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead
+              class="bg-slate-50 text-slate-400 text-[10px] uppercase tracking-widest font-black"
+            >
+              <tr>
+                <th class="px-6 py-4">Tamu</th>
+                <th class="px-6 py-4">In/Out</th>
+                <th class="px-6 py-4">Status</th>
+              </tr>
+            </thead>
+            <tbody id="table-body" class="text-xs divide-y divide-slate-50">
+              <tr>
+                <td colspan="3" class="p-6 text-center text-slate-400 italic">
+                  Memuat data...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API_URL =
+        "https://xcnaynfhuqmyermienij.supabase.co/rest/v1/bookings";
+      const API_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhjbmF5bmZodXFteWVybWllbmlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgyMjI5NjcsImV4cCI6MjA5Mzc5ODk2N30.BLP8EyNTg1w95weNNRyKHoghrCJAYKoj6riiRjE3n-8";
+
+      // Fitur 4a: Default tanggal hari ini + min hari ini
+      const today = new Date().toISOString().split("T")[0];
+      const tglInput = document.getElementById("tanggal_booking");
+      tglInput.value = today;
+      tglInput.min = today;
+
+      // Fitur 4b: Autonumeric — format titik ribuan otomatis
+      const anBiaya = new AutoNumeric("#total_pembayaran", {
+        digitGroupSeparator: ".",
+        decimalCharacter: ",",
+        decimalPlaces: 0,
+        currencySymbol: "",
+        minimumValue: "0",
+      });
+
+      async function fetchData() {
+        try {
+          const res = await fetch(
+            `${API_URL}?select=*&order=created_at.desc&limit=5`,
+            {
+              headers: {
+                apikey: API_KEY,
+                Authorization: `Bearer ${API_KEY}`,
+              },
+            },
+          );
+
+          if (!res.ok) throw new Error("Gagal mengambil data");
+
+          const data = await res.json();
+          const tbody = document.getElementById("table-body");
+
+          if (data.length === 0) {
+            tbody.innerHTML =
+              '<tr><td colspan="3" class="p-6 text-center text-slate-400">Belum ada data.</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = data
+            .map(
+              (item) => `
+                    <tr class="hover:bg-slate-50 transition-all">
+                        <td class="px-6 py-4 text-slate-800">
+                            <p class="font-bold">${item.nama_tamu}</p>
+                            <p class="text-[10px] text-slate-400">${item.tanggal_booking || "-"}</p>
+                        </td>
+                        <td class="px-6 py-4 font-medium text-slate-500 italic">
+                            ${item.jam_masuk || "-"} - ${item.jam_keluar || "-"}
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="px-2 py-1 rounded-full text-[9px] font-black ${item.status_pembayaran === "Lunas" ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"} uppercase">
+                                ${item.status_pembayaran || "PENDING"}
+                            </span>
+                        </td>
+                    </tr>
+                `,
+            )
+            .join("");
+        } catch (err) {
+          console.error("Fetch Error:", err);
+        }
+      }
+      document
+        .getElementById("inputForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("btnSubmit");
+          const originalText = btn.innerHTML;
+
+          btn.innerHTML =
+            "<i class='fas fa-circle-notch fa-spin'></i> Menyimpan...";
+          btn.disabled = true;
+
+          const payload = {
+            nama_tamu: document.getElementById("nama_tamu").value,
+            tanggal_booking: document.getElementById("tanggal_booking").value,
+            jenis_order: document.getElementById("jenis_order").value,
+            jam_masuk: document.getElementById("jam_masuk").value,
+            jam_keluar: document.getElementById("jam_keluar").value,
+            total_pembayaran: anBiaya.getNumber(), // ambil angka murni dari autonumeric
+            jenis_pembayaran: document.getElementById("jenis_pembayaran").value,
+            status_pembayaran:
+              document.getElementById("status_pembayaran").value,
+          };
+
+          // Fitur 2: Validasi tanggal lampau (double check)
+          if (payload.tanggal_booking < today) {
+            await Swal.fire({
+              title: "Tanggal Tidak Valid!",
+              text: "Tidak bisa membuat reservasi untuk tanggal yang sudah lewat.",
+              icon: "warning",
+              confirmButtonColor: "#f59e0b",
+              customClass: { popup: "rounded-[2rem]" },
+            });
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            return;
+          }
+
+          // Fitur 2: Cek ketersediaan — apakah unit sudah dipesan di tanggal tersebut
+          try {
+            const cekRes = await fetch(
+              `${API_URL}?tanggal_booking=eq.${payload.tanggal_booking}&jenis_order=eq.${encodeURIComponent(payload.jenis_order)}&select=nama_tamu`,
+              {
+                headers: {
+                  apikey: API_KEY,
+                  Authorization: `Bearer ${API_KEY}`,
+                },
+              },
+            );
+            const cekData = await cekRes.json();
+            if (cekData.length > 0) {
+              const namaBentrok = cekData[0].nama_tamu;
+              const lanjut = await Swal.fire({
+                title: "Unit Sudah Dipesan! ⚠️",
+                html: `Unit <b>${payload.jenis_order}</b> pada tanggal <b>${payload.tanggal_booking}</b> sudah dipesan oleh <b>${namaBentrok}</b>.<br><br>Tetap simpan reservasi ini?`,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#f59e0b",
+                cancelButtonColor: "#64748b",
+                confirmButtonText: "Ya, Tetap Simpan",
+                cancelButtonText: "Batal",
+                customClass: { popup: "rounded-[2rem]" },
+              });
+              if (!lanjut.isConfirmed) {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                return;
+              }
+            }
+          } catch (e) {
+            console.warn("Cek bentrok gagal, lanjut simpan:", e);
+          }
+
+          try {
+            const res = await fetch(API_URL, {
+              method: "POST",
+              headers: {
+                apikey: API_KEY,
+                Authorization: `Bearer ${API_KEY}`,
+                "Content-Type": "application/json",
+                Prefer: "return=minimal",
+              },
+              body: JSON.stringify(payload),
+            });
+
+            if (res.ok) {
+              const nama = payload.nama_tamu;
+              const status = payload.status_pembayaran;
+              const biaya = `Rp ${Number(payload.total_pembayaran).toLocaleString("id-ID")}`;
+              const metode = payload.jenis_pembayaran;
+
+              await Swal.fire({
+                title: "Check-in Berhasil!",
+                html: `
+                  <div style="text-align:center; padding: 4px 0 8px;">
+                    <p style="font-size:18px; font-weight:800; color:#1e293b; margin-bottom:4px;">${nama}</p>
+                    <p style="font-size:12px; color:#94a3b8; margin-bottom:16px;">${payload.jenis_order} · ${payload.tanggal_booking}</p>
+                    <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                      <span style="background:#f0fdf4; color:#10b981; padding:6px 14px; border-radius:999px; font-size:11px; font-weight:800; border:1px solid #d1fae5;">
+                        ${status === "Lunas" ? "✅" : "🕐"} ${status}
+                      </span>
+                      <span style="background:#f8fafc; color:#475569; padding:6px 14px; border-radius:999px; font-size:11px; font-weight:800; border:1px solid #e2e8f0;">
+                        💳 ${metode}
+                      </span>
+                      <span style="background:#fefce8; color:#ca8a04; padding:6px 14px; border-radius:999px; font-size:11px; font-weight:800; border:1px solid #fef08a;">
+                        💰 ${biaya}
+                      </span>
+                    </div>
+                  </div>
+                `,
+                icon: false,
+                confirmButtonText:
+                  '<i class="fas fa-check mr-2"></i> Oke, Lanjut!',
+                confirmButtonColor: "#10b981",
+                background: "#ffffff",
+                customClass: {
+                  popup: "rounded-[2rem]",
+                  confirmButton: "rounded-xl px-6 py-2 font-bold",
+                },
+              });
+              anBiaya.clear(); // reset field autonumeric
+              document.getElementById("inputForm").reset();
+              tglInput.value = today; // kembalikan default date setelah reset
+              fetchData();
+            } else {
+              const errorData = await res.json();
+              await Swal.fire({
+                title: "Gagal Menyimpan!",
+                text: errorData.message || "Cek kolom database Anda",
+                icon: "error",
+                confirmButtonColor: "#ef4444",
+                customClass: { popup: "rounded-[2rem]" },
+              });
+              console.error("Supabase Error:", errorData);
+            }
+          } catch (err) {
+            await Swal.fire({
+              title: "Kesalahan Jaringan!",
+              text: "Koneksi gagal. Periksa internet kamu dan coba lagi.",
+              icon: "error",
+              confirmButtonColor: "#ef4444",
+              customClass: { popup: "rounded-[2rem]" },
+            });
+            console.error("Network Error:", err);
+          } finally {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+          }
+        });
+      fetchData();
+    </script>
+  </body>
+</html>
