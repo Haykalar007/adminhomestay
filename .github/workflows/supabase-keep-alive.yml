@@ -1,0 +1,31 @@
+
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping Supabase Database
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: |
+          RESPONSE=$(curl -sS -o response.txt -w "%{http_code}" \
+            "$SUPABASE_URL/rest/v1/keep_alive?select=id&limit=1" \
+            -H "apikey: $SUPABASE_KEY")
+
+          cat response.txt
+          echo "HTTP Status: $RESPONSE"
+
+          if [ "$RESPONSE" != "200" ]; then
+            echo "Supabase ping failed!"
+            exit 1
+          fi
+
+          echo "Supabase is active!"
